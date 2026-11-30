@@ -2501,7 +2501,8 @@ class DteWorkFullDfpt(Work, MergeDdb):
         Args:
             scf_task: |ScfTask| object. Must produce the WFK and DEN files (prtwf=1, prtden=1).
             ddk_tolerance: tolerance used in the DDK/DKDK/DKDE runs. None to use AbiPy default {"tolwfr": 1e-22}.
-            dde_tolerance: tolerance used in the DDE run. None to use {"tolvrs": 1e-12}.
+            dde_tolerance: tolerance used in the DDE run. None to use {"tolvrs": 1e-22},
+                the same default as `make_dde_inputs` and `dte_from_gsinput`.
             manager: |TaskManager| object.
         """
         if not isinstance(scf_task, (ScfTask, NscfTask)):
@@ -2525,7 +2526,7 @@ class DteWorkFullDfpt(Work, MergeDdb):
         if ddk_tolerance is None:
             ddk_tolerance = {"tolwfr": 1.0e-22}
         if dde_tolerance is None:
-            dde_tolerance = {"tolvrs": 1.0e-12}
+            dde_tolerance = {"tolvrs": 1.0e-22}
 
         new = cls(manager=manager)
 

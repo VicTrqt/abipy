@@ -136,7 +136,7 @@ qadapters:
         for dde_task in work.dde_tasks:
             assert dde_task.input["rfelfd"] == 3
             assert dde_task.input["prepanl"] == 1
-            assert dde_task.input["tolvrs"] == 1.0e-12
+            assert dde_task.input["tolvrs"] == 1.0e-22
             assert dde_task.input["prtwf"] == 1 and dde_task.input["prtden"] == 1
             exts = {tuple(d.exts) for d in dde_task.deps}
             assert ("WFK",) in exts and ("DDK",) in exts
